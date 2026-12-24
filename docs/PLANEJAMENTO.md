@@ -44,7 +44,7 @@ Sede comum: Rua Pedro Américo, 146 — Parque das Américas, Praia Grande/SP.
 - Publicar o próprio trabalho (o autor loga e posta; ou um admin posta por ele).
 
 **Administração**
-- **Sem cadastro público.** Conta criada só por administrador → senha provisória → troca no primeiro acesso.
+- **Sem cadastro público.** O administrador cadastra o Gmail do membro; ele entra com "Entrar com Google". Quem não está cadastrado ou está inativo é barrado. *(Decidido em 23/12/2026: login pelo Google em vez de senha provisória.)*
 - Membro que sai: marcado como **inativo** (perde o acesso, mas os posts dele continuam no ar).
 - **Admin de entidade:** gerencia membros e conteúdo da sua entidade.
 - **Admin master:** vê e mexe em tudo.
@@ -79,7 +79,7 @@ Perfis de **permissão** (o que a pessoa pode *fazer*) são separados do **grau*
 | Protótipo (agora) | HTML estático no **GitHub Pages** | Validar telas rápido, sem custo, link para mandar no WhatsApp |
 | App | **Next.js** na **Vercel** (plano Hobby) | Gratuito, deploy automático a cada commit |
 | Banco | **Turso** (libSQL/SQLite) plano free + Drizzle ORM | Sugestão do Murilo; suficiente para blog + usuários |
-| Login | Usuário e senha próprios (Auth.js/credentials, senha com hash) | Decisão da reunião: gestão dentro do site, não pelo Google |
+| Login | **Google (Gmail)** via Auth.js, liberado só para e-mails cadastrados pelo admin | Gestão de quem entra continua no site; ninguém precisa criar ou lembrar senha |
 | Imagens | Vercel Blob ou Cloudinary free, com compressão no upload | Fotos de evento leves |
 | Arquivos pesados / vídeos | **Google Drive** da Loja, só com link | Evita custo de armazenamento |
 | Código | GitHub (repo pessoal agora → repo oficial da associação depois) | Continuidade quando a gestão mudar |
@@ -89,7 +89,7 @@ Perfis de **permissão** (o que a pessoa pode *fazer*) são separados do **grau*
 ### 1.6 Estrutura de dados (rascunho)
 
 - `entidades` (id, nome, tipo, cores, logo)
-- `usuarios` (nome, e-mail, CIM, entidade, grau, cargo, perfil, status ativo/inativo, senha_hash, deve_trocar_senha)
+- `usuarios` (nome, e-mail, CIM, entidade, grau, cargo, perfil, status ativo/inativo, último acesso) + `familiares` (nome, parentesco, telefone, aniversário)
 - `familiares` (usuario_id, nome, parentesco, telefone, nascimento, e-mail)
 - `posts` (título, resumo, corpo, categoria, entidade, autor, visibilidade, destaque_home, status rascunho/revisão/agendado/publicado, publicado_em)
 - `midias` (post_id, url, legenda, ordem)
@@ -107,11 +107,13 @@ Perfis de **permissão** (o que a pessoa pode *fazer*) são separados do **grau*
 - [ ] Feedback do grupo pelo WhatsApp → ajustes
 
 ### Fase 1 — MVP (blog + login)
-1. Projeto Next.js + Turso + Drizzle; deploy na Vercel
-2. Login, troca de senha no primeiro acesso, sair
-3. Cadastro de usuários pelo admin (entidade, grau, perfil, ativo/inativo)
-4. Blog: criar/editar/publicar post com visibilidade por grau e entidade
-5. Início, Blog, Post, páginas das entidades
+Código em [`portal/`](../portal/README.md).
+
+1. [x] Projeto Next.js + Turso + Drizzle *(deploy na Vercel pendente)*
+2. [x] Login com Google, só para membros cadastrados e ativos; sair
+3. [x] Cadastro de membros pelo admin (entidade, grau, perfil, cargo, ativo/inativo, família)
+4. [x] Blog: criar/editar/publicar post com visibilidade por grau e entidade; autor envia para revisão
+5. [ ] Início, Blog e Post prontos; faltam páginas das entidades
 6. Domínio próprio apontado para a Vercel
 
 ### Fase 2 — Comunidade
