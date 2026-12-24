@@ -45,9 +45,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <a href="https://www.gob.org.br" rel="noopener">
                 Grande Oriente do Brasil
               </a>
+              <a href="/privacidade" style={{ display: "block", padding: "4px 0" }}>
+                Política de privacidade
+              </a>
             </div>
           </div>
-          <div className="legal">Portal em desenvolvimento — fase 1.</div>
+          <div className="legal">© Fraternidade Adonhiram nº 2503 · <a href="/privacidade">Privacidade</a></div>
         </footer>
       </body>
     </html>
