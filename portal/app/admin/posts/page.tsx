@@ -48,7 +48,7 @@ export default async function AdminPostsPage({ searchParams }: PageProps<"/admin
       )}
       {rows.length ? (
         <div className="table-wrap">
-          <table>
+          <table className="cards">
             <thead>
               <tr>
                 <th>Título</th>
@@ -65,25 +65,25 @@ export default async function AdminPostsPage({ searchParams }: PageProps<"/admin
             <tbody>
               {rows.map(({ post: p, authorName }) => (
                 <tr key={p.id}>
-                  <td>
+                  <td data-label="Título">
                     <strong>{p.title}</strong>
                     <br />
                     <span className="muted" style={{ fontSize: 13 }}>
                       {p.category}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="Entidade">
                     <EntityBadge entity={p.entity} />
                   </td>
-                  <td>
+                  <td data-label="Público">
                     <VisBadge entity={p.entity} visibility={p.visibility} />
                   </td>
-                  <td>{authorName}</td>
-                  <td>
+                  <td data-label="Autor">{authorName}</td>
+                  <td data-label="Situação">
                     <span className={`badge ${p.status === "publicado" ? "pub" : "off"}`}>{STATUS[p.status]}</span>
                   </td>
-                  <td>{formatDate(p.publishedAt ?? p.updatedAt)}</td>
-                  <td>
+                  <td data-label="Data">{formatDate(p.publishedAt ?? p.updatedAt)}</td>
+                  <td className="actions">
                     <span className="row-actions">
                       <Link className="lnk" href={`/blog/${p.slug}`}>
                         Ver

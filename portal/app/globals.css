@@ -63,7 +63,7 @@ nav.mobile{display:none;flex-direction:column;padding:8px 16px 18px;border-top:1
 nav.mobile a{min-height:48px;display:flex;align-items:center;padding:0 12px;color:#fff;text-decoration:none;font-weight:600;border-radius:8px}
 nav.mobile .sec{padding:14px 12px 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-soft)}
 header.open nav.mobile{display:flex}
-@media (max-width:1080px){ nav.main,.potencias{display:none} .menu-btn{display:flex} }
+@media (max-width:760px){ nav.main,.potencias{display:none} .menu-btn{display:flex} }
 @media (max-width:480px){ .brand .t1{font-size:17px} .brand img,.brand .mono{width:46px;height:46px} }
 
 /* ---------- blocos ---------- */
@@ -177,7 +177,8 @@ tr:last-child td{border-bottom:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
 .stat b{display:block;font-size:28px;font-family:var(--serif);color:var(--primary-dark)}
-.admin{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding:32px 0}
+.admin{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding-top:32px;padding-bottom:32px}
+.admin>*{min-width:0}
 .admin-nav{display:flex;flex-direction:column;gap:4px}
 .admin-nav a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500}
 .admin-nav a.on{background:var(--primary);color:#fff}
@@ -246,5 +247,44 @@ footer.site .legal{border-top:1px solid rgba(255,255,255,.12);font-size:13px;pad
 .google-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:1px solid #C9C3B5;background:#fff;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer}
 .google-btn:hover{background:#FBFAF6}
 .help{font-size:13px;color:var(--muted)}
-.row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .badge.off{background:var(--off-bg);color:var(--off)}
+
+/* ---------- celular ---------- */
+nav.mobile a[aria-current="page"]{background:rgba(255,255,255,.1);box-shadow:inset 3px 0 0 var(--accent)}
+nav.mobile .me{padding:4px 12px 8px;color:#C9D2E3;font-size:14px}
+nav.mobile .me .who{color:#fff;font-weight:600}
+nav.mobile form button{min-height:48px;width:100%;text-align:left;padding:0 12px;background:none;border:0;color:var(--accent-soft);font:inherit;font-weight:600;border-radius:8px;cursor:pointer}
+@media (max-width:760px){
+  .topbar .orient,.topbar .hello{display:none}
+  .topbar .wrap{min-height:36px;justify-content:flex-end}
+  header.site .bar{min-height:72px}
+  .section-head{flex-wrap:wrap;gap:10px}
+  .admin{gap:16px;padding-top:20px}
+  .admin-nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+  .admin-nav .notice{display:none}
+  .admin-nav a{flex:none;min-height:40px;border:1px solid var(--line-2);background:#fff}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat{padding:12px}.stat b{font-size:22px}
+  .toolbar{flex-wrap:wrap}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+  .chip{flex:none}
+}
+@media (max-width:860px){
+  /* tabelas viram cartões */
+  .table-wrap:has(table.cards){background:none;border:0;overflow:visible}
+  table.cards{min-width:0}
+  table.cards thead{display:none}
+  table.cards,table.cards tbody,table.cards tr,table.cards td{display:block;width:100%}
+  table.cards tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  table.cards td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
+  table.cards td[data-label]::before{content:attr(data-label);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:left;flex:none}
+  table.cards td:first-child{display:block;text-align:left;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid #F0ECE3}
+  table.cards td:first-child::before{display:none}
+  table.cards td.actions{justify-content:flex-start;padding-top:10px}
+  table.cards td.actions .lnk,table.cards td.actions a{min-height:40px;display:inline-flex;align-items:center}
+}
+@media (max-width:420px){
+  .family-row{grid-template-columns:1fr}
+  .brand .t2{letter-spacing:.08em}
+}

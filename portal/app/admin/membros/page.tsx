@@ -52,7 +52,7 @@ export default async function MembrosPage({ searchParams }: PageProps<"/admin/me
       </div>
       {rows.length ? (
         <div className="table-wrap">
-          <table>
+          <table className="cards">
             <thead>
               <tr>
                 <th>Nome</th>
@@ -70,7 +70,7 @@ export default async function MembrosPage({ searchParams }: PageProps<"/admin/me
             <tbody>
               {rows.map((m) => (
                 <tr key={m.id}>
-                  <td>
+                  <td data-label="Nome">
                     <strong>{m.name}</strong>
                     <br />
                     <span className="muted" style={{ fontSize: 13 }}>
@@ -78,17 +78,17 @@ export default async function MembrosPage({ searchParams }: PageProps<"/admin/me
                       {m.cargo ? ` · ${m.cargo}` : ""}
                     </span>
                   </td>
-                  <td>{ENTITIES[m.entity].short}</td>
-                  <td>{levelLabel(m.entity, m.level)}</td>
-                  <td>{ROLE_LABELS[m.role]}</td>
-                  <td>{fam.get(m.id) ?? 0}</td>
-                  <td>{m.lastLoginAt ? formatDate(m.lastLoginAt) : "Nunca"}</td>
-                  <td>
+                  <td data-label="Entidade">{ENTITIES[m.entity].short}</td>
+                  <td data-label="Grau / nível">{levelLabel(m.entity, m.level)}</td>
+                  <td data-label="Perfil">{ROLE_LABELS[m.role]}</td>
+                  <td data-label="Família">{fam.get(m.id) ?? 0}</td>
+                  <td data-label="Último acesso">{m.lastLoginAt ? formatDate(m.lastLoginAt) : "Nunca"}</td>
+                  <td data-label="Status">
                     <span className={`badge ${m.status === "ativo" ? "pub" : "off"}`}>
                       {m.status === "ativo" ? "Ativo" : "Inativo"}
                     </span>
                   </td>
-                  <td>
+                  <td className="actions">
                     {(v.role === "master" || m.role !== "master") && (
                       <Link className="lnk" href={`/admin/membros/${m.id}`}>
                         Editar
