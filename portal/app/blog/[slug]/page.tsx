@@ -4,7 +4,9 @@ import { EntityBadge, Prose, VisBadge, formatDate } from "@/components/post-bits
 import { Icon } from "@/components/icon";
 import { canEditPost, canRead } from "@/lib/access";
 import { visibilityLabel } from "@/lib/entities";
-import { getPostBySlug } from "@/lib/posts";
+import { getPostBySlug, getPostMedia } from "@/lib/posts";
+import { Carousel } from "@/components/carousel";
+import { fileLabel, formatBytes } from "@/lib/media";
 import { getViewer } from "@/lib/session";
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
@@ -43,6 +45,10 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     );
   }
 
+  const media = await getPostMedia(p.id);
+  const images = media.filter((m) => m.kind === "imagem");
+  const files = media.filter((m) => m.kind === "arquivo");
+
   return (
     <div className="wrap">
       <div className="article">
@@ -72,7 +78,32 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
               <span className="meta">Publicado em {formatDate(p.publishedAt)}</span>
             </span>
           </div>
+          {images.length > 0 && (
+            <Carousel slides={images.map((m, n) => ({ src: `/arquivos/${m.id}`, caption: m.caption, alt: m.caption || `Imagem ${n + 1} do post` }))} />
+          )}
           <Prose body={p.body} />
+          {files.length > 0 && (
+            <section className="attachments" aria-labelledby="anexos">
+              <h2 id="anexos">Arquivos</h2>
+              <ul className="att-list">
+                {files.map((f) => (
+                  <li key={f.id}>
+                    <span className="ext">{fileLabel(f.contentType, f.name)}</span>
+                    <span className="att-name">
+                      {f.name}
+                      <small>{formatBytes(f.size)}</small>
+                    </span>
+                    <span className="row-actions">
+                      {(f.contentType === "application/pdf" || f.contentType.startsWith("image/") || f.contentType.startsWith("audio/")) && (
+                        <a className="lnk" href={`/arquivos/${f.id}`} target="_blank" rel="noopener">Abrir</a>
+                      )}
+                      <a className="lnk" href={`/arquivos/${f.id}?baixar`}>Baixar</a>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {canEditPost(v, p) && (
             <p style={{ marginTop: 28 }}>
               <Link className="btn sec sm" href={`/admin/posts/${p.id}`}>

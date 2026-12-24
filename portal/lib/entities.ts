@@ -34,7 +34,7 @@ export const ENTITIES: Record<EntityId, Entity> = {
     name: "Fraternidade Feminina Cruzeiro do Sul",
     short: "Frafem",
     kind: "Fraternidade Feminina",
-    logo: null,
+    logo: "/img/frafem.png",
     mono: "FF",
     levels: [{ value: 1, label: "Fraterna" }],
   },

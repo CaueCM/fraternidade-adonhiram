@@ -1,7 +1,7 @@
 import "server-only";
-import { and, count, desc, eq, lte, not, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, lte, not, type SQL } from "drizzle-orm";
 import { db } from "./db";
-import { members, posts } from "./db/schema";
+import { members, postMedia, posts } from "./db/schema";
 import { readableWhere, type Viewer } from "./access";
 import type { Category, EntityId } from "./entities";
 
@@ -23,6 +23,7 @@ export async function listPublished(v: Viewer | null, f: Filters = {}) {
       entity: posts.entity,
       visibility: posts.visibility,
       publishedAt: posts.publishedAt,
+      coverUrl: posts.coverUrl,
       authorName: members.name,
     })
     .from(posts)
@@ -72,4 +73,8 @@ export async function uniqueSlug(title: string, exceptId?: string): Promise<stri
     if (!hit || hit.id === exceptId) return s;
   }
   return `${base}-${crypto.randomUUID().slice(0, 8)}`;
+}
+
+export async function getPostMedia(postId: string) {
+  return db.select().from(postMedia).where(eq(postMedia.postId, postId)).orderBy(asc(postMedia.position));
 }

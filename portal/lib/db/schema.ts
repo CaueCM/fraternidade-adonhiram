@@ -89,3 +89,26 @@ export const posts = sqliteTable(
 export type Member = typeof members.$inferSelect;
 export type FamilyMember = typeof familyMembers.$inferSelect;
 export type Post = typeof posts.$inferSelect;
+
+/** Imagens (carrossel) e arquivos anexos de um post. O arquivo fica no Vercel Blob (privado). */
+export const postMedia = sqliteTable(
+  "post_media",
+  {
+    id: id(),
+    postId: text("post_id")
+      .notNull()
+      .references(() => posts.id, { onDelete: "cascade" }),
+    kind: text("kind", { enum: ["imagem", "arquivo"] }).notNull(),
+    /** Caminho no Blob (ou em .uploads/ no desenvolvimento). */
+    pathname: text("pathname").notNull().unique(),
+    name: text("name").notNull(),
+    contentType: text("content_type").notNull(),
+    size: integer("size").notNull(),
+    caption: text("caption").notNull().default(""),
+    position: integer("position").notNull().default(0),
+    createdAt: createdAt(),
+  },
+  (t) => [index("post_media_post_idx").on(t.postId, t.position)],
+);
+
+export type PostMedia = typeof postMedia.$inferSelect;

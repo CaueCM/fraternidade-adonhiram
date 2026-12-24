@@ -17,7 +17,7 @@ window.DATA = (function () {
       id: 'frafem', short: 'Frafem', kind: 'Fraternidade Feminina',
       name: 'Fraternidade Feminina Cruzeiro do Sul', full: 'Fraternidade Feminina Cruzeiro do Sul de Praia Grande',
       tag: 'Entidade paramaçônica feminina · vinculada à Loja',
-      logo: null, mono: 'FF',
+      logo: 'assets/img/frafem.png', mono: 'FF',
       desc: 'Associação civil sem fins lucrativos, entidade paramaçônica feminina não iniciática vinculada à Loja Fraternidade Adonhiram nº 2503. Promove trabalhos culturais, educativos, sociais e filantrópicos e o bem-estar das famílias.',
       galeria: 'Galeria de Presidentes',
       niveis: [[0, 'Público'], [1, 'Fraternas']],

@@ -23,15 +23,21 @@ export const formatDate = (d: Date | null) =>
 export type PostCardData = Pick<
   Post,
   "slug" | "title" | "excerpt" | "category" | "entity" | "visibility" | "publishedAt"
-> & { authorName: string };
+> & { authorName: string; coverUrl?: string | null };
 
 export function PostCard({ p }: { p: PostCardData }) {
   return (
     <Link className="card" href={`/blog/${p.slug}`}>
-      <span className="ph r169">
-        <Icon name="doc" size={32} />
-        <span>[Imagem de capa]</span>
-      </span>
+      {p.coverUrl ? (
+        <span className="cover r169">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.coverUrl} alt="" loading="lazy" />
+        </span>
+      ) : (
+        <span className="ph r169 noimg">
+          <Icon name="doc" size={32} />
+        </span>
+      )}
       <span className="body">
         <span className="meta">
           <span className="eyebrow">{p.category}</span>

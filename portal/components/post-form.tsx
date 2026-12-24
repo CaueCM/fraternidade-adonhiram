@@ -1,24 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useCallback, useState } from "react";
 import { savePost } from "@/app/admin/posts/actions";
 import { CATEGORIES, ENTITIES, visibilityLabel, type EntityId } from "@/lib/entities";
 import type { Post } from "@/lib/db/schema";
+import type { MediaItem } from "@/lib/media";
+import { MediaUploader } from "./media-uploader";
 
 export function PostForm({
   post,
   entities,
   publishable,
+  media = [],
+  uploadPrefix,
+  storage,
 }: {
   post?: Post;
   entities: EntityId[];
   /** Entidades em que o usuário publica direto, sem revisão. */
   publishable: EntityId[];
+  media?: (MediaItem & { id: string })[];
+  uploadPrefix: string;
+  storage: "blob" | "local";
 }) {
   const [state, action, pending] = useActionState(savePost, undefined);
   const [entity, setEntity] = useState<EntityId>(post?.entity ?? entities[0]);
   const canPub = publishable.includes(entity);
+  const [uploading, setUploading] = useState(false);
+  const onBusy = useCallback((b: boolean) => setUploading(b), []);
   const visOptions = [0, ...ENTITIES[entity].levels.map((l) => l.value)];
 
   return (
@@ -47,6 +57,7 @@ export function PostForm({
             <code>&gt; </code> para uma citação.
           </span>
         </div>
+        <MediaUploader initial={media} prefix={uploadPrefix} storage={storage} onBusyChange={onBusy} />
       </div>
 
       <aside className="form" style={{ alignContent: "start" }}>
@@ -98,8 +109,8 @@ export function PostForm({
             </span>
           </label>
         )}
-        <button className="btn pri" type="submit" disabled={pending}>
-          {pending ? "Salvando…" : "Salvar"}
+        <button className="btn pri" type="submit" disabled={pending || uploading}>
+          {pending ? "Salvando…" : uploading ? "Aguardando envio…" : "Salvar"}
         </button>
         <Link className="btn sec" href="/admin/posts">
           Cancelar
