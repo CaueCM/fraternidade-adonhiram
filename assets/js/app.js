@@ -131,9 +131,9 @@
     return `
 <footer class="site">
   <div class="wrap">
-    <div><h2>${esc(ENT.adonhiram.full)}</h2><p style="margin:0;line-height:1.7">Rua Pedro Américo, 146 — Parque das Américas<br>Praia Grande · SP<br>Jurisdicionada ao GOB-SP · Federada ao GOB</p></div>
+    <div><h2>${esc(ENT.adonhiram.full)}</h2><p style="margin:0;line-height:1.7">Rua Pedro Américo, 146 — Parque das Américas<br>Praia Grande · SP<br>Jurisdicionada ao GOB-SP · Federada ao GOB</p><p style="margin:12px 0 0">Contato: <a href="mailto:fraternidadeadonhiram@gmail.com" style="display:inline;overflow-wrap:anywhere">fraternidadeadonhiram@gmail.com</a></p></div>
     <div><h2>Entidades</h2>${Object.values(ENT).map((e) => `<a href="${url('entidade.html', { ent: e.id })}">${esc(e.name)}</a>`).join('')}</div>
-    <div><h2>Links</h2><a href="https://www.gob.org.br" rel="noopener">Grande Oriente do Brasil</a><a href="#">GOB Conecta</a><a href="projeto.html">Sobre este protótipo</a></div>
+    <div><h2>Links</h2><a href="https://www.gob.org.br" target="_blank" rel="noopener">Grande Oriente do Brasil</a><a href="https://gobsp.org.br" target="_blank" rel="noopener">GOB-SP</a><a href="https://meta.gob.org.br" target="_blank" rel="noopener">MetaGOB</a><a href="https://gobsp.org.br/conecta/" target="_blank" rel="noopener">Conecta GOB-SP</a><a href="projeto.html">Sobre este protótipo</a></div>
   </div>
   <div class="legal">Protótipo para validação — conteúdos entre [colchetes] e nomes de pessoas são fictícios.</div>
 </footer>`;

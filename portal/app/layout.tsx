@@ -31,6 +31,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <br />
                 Praia Grande · SP · GOB-SP · GOB
               </p>
+              <p style={{ margin: "12px 0 0" }}>
+                Contato:{" "}
+                <a href="mailto:fraternidadeadonhiram@gmail.com" style={{ overflowWrap: "anywhere" }}>
+                  fraternidadeadonhiram@gmail.com
+                </a>
+              </p>
             </div>
             <div>
               <h2>Entidades</h2>
@@ -42,9 +48,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
             <div>
               <h2>Links</h2>
-              <a href="https://www.gob.org.br" rel="noopener">
-                Grande Oriente do Brasil
-              </a>
+              {[
+                ["Grande Oriente do Brasil", "https://www.gob.org.br"],
+                ["GOB-SP", "https://gobsp.org.br"],
+                ["MetaGOB", "https://meta.gob.org.br"],
+                ["Conecta GOB-SP", "https://gobsp.org.br/conecta/"],
+              ].map(([label, href]) => (
+                <a key={href} href={href} target="_blank" rel="noopener" style={{ display: "block", padding: "4px 0" }}>
+                  {label}
+                </a>
+              ))}
               <a href="/privacidade" style={{ display: "block", padding: "4px 0" }}>
                 Política de privacidade
               </a>
