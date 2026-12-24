@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, count, desc, eq, lte, not, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, sql, eq, lte, not, type SQL } from "drizzle-orm";
 import { db } from "./db";
 import { members, postMedia, posts } from "./db/schema";
 import { readableWhere, type Viewer } from "./access";
@@ -24,6 +24,7 @@ export async function listPublished(v: Viewer | null, f: Filters = {}) {
       visibility: posts.visibility,
       publishedAt: posts.publishedAt,
       coverUrl: posts.coverUrl,
+      preview: sql<string>`substr(${posts.body}, 1, 400)`,
       authorName: members.name,
     })
     .from(posts)

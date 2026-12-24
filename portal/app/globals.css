@@ -157,6 +157,8 @@ a.card:hover{box-shadow:0 10px 28px rgba(20,42,82,.12);transform:translateY(-2px
 .article h1{font-family:var(--serif);font-size:40px;line-height:1.15}
 .prose{font-size:18px;line-height:1.75;color:#2A303D}
 .prose h2{font-family:var(--serif);font-size:24px;margin:28px 0 8px}
+.prose a{color:var(--primary);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.prose a:hover{color:var(--primary-dark)}
 .prose blockquote{margin:24px 0;padding:6px 0 6px 20px;border-left:4px solid var(--accent);font-family:var(--serif);font-size:21px;color:var(--primary-dark)}
 .side{display:flex;flex-direction:column;gap:20px}
 .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -250,6 +252,30 @@ footer.site .legal{border-top:1px solid rgba(255,255,255,.12);font-size:13px;pad
 .row-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .badge.off{background:var(--off-bg);color:var(--off)}
 
+
+/* ---------- cards de post ---------- */
+.post-card{--ent:#1D3B72}
+.post-card[data-ent="frafem"]{--ent:#A3245A}
+.post-card[data-ent="damasco"]{--ent:#0B6FA4}
+.post-card .excerpt{font-size:14px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.post-card .body>.meta:last-child{padding-top:6px}
+.text-only{border-top:0}
+.text-only .band{display:flex;align-items:center;gap:10px;background:var(--ent);color:#fff;padding:12px 18px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.text-only .band img,.text-only .band .mono{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.7)}
+.text-only .band .mono{display:flex;align-items:center;justify-content:center;color:var(--ent);font-family:var(--serif);font-size:13px;letter-spacing:0}
+.text-only .body{padding:22px 22px 18px;gap:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--ent) 5%,#fff),#fff 70%)}
+.text-only h3{font-family:var(--serif);font-size:23px;line-height:1.25;color:var(--primary-dark)}
+.text-only .excerpt{font-size:15.5px;line-height:1.6;-webkit-line-clamp:5;border-left:3px solid color-mix(in srgb,var(--ent) 35%,transparent);padding-left:12px}
+
+/* ---------- editor de texto ---------- */
+.rte{border:1px solid var(--line-2);border-radius:10px;background:#fff;overflow:hidden}
+.rte:focus-within{border-color:var(--primary)}
+.rte-bar{display:flex;gap:4px;flex-wrap:wrap;padding:6px;border-bottom:1px solid var(--line-2);background:#FAF8F3}
+.rte-bar button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid transparent;border-radius:6px;background:none;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.rte-bar button:hover,.rte-bar button[aria-expanded="true"]{background:#fff;border-color:var(--line-2)}
+.rte-link{display:grid;gap:10px;padding:12px;border-bottom:1px solid var(--line-2);background:#F4F1EA}
+.rte textarea{border:0;border-radius:0;width:100%;display:block;resize:vertical}
+.rte textarea:focus{outline:none}
 
 /* ---------- imagens e anexos ---------- */
 .card .cover{display:block;aspect-ratio:16/10;background:var(--placeholder);overflow:hidden}

@@ -6,6 +6,7 @@ import { savePost } from "@/app/admin/posts/actions";
 import { CATEGORIES, ENTITIES, visibilityLabel, type EntityId } from "@/lib/entities";
 import type { Post } from "@/lib/db/schema";
 import type { MediaItem } from "@/lib/media";
+import { BodyEditor } from "./body-editor";
 import { MediaUploader } from "./media-uploader";
 
 export function PostForm({
@@ -49,14 +50,7 @@ export function PostForm({
           <input id="excerpt" name="excerpt" type="text" maxLength={300} defaultValue={post?.excerpt} />
           <span className="hint">Uma ou duas frases que aparecem no card do blog.</span>
         </div>
-        <div className="field">
-          <label htmlFor="body">Texto</label>
-          <textarea id="body" name="body" required rows={18} defaultValue={post?.body} />
-          <span className="hint">
-            Deixe uma linha em branco entre parágrafos. Comece a linha com <code>## </code> para um subtítulo e com{" "}
-            <code>&gt; </code> para uma citação.
-          </span>
-        </div>
+        <BodyEditor defaultValue={post?.body} />
         <MediaUploader initial={media} prefix={uploadPrefix} storage={storage} onBusyChange={onBusy} />
       </div>
 
