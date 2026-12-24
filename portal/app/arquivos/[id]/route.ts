@@ -35,8 +35,9 @@ export async function GET(request: Request, ctx: RouteContext<"/arquivos/[id]">)
     headers: {
       "Content-Type": m.contentType,
       "Content-Disposition": `${inline ? "inline" : "attachment"}; filename*=UTF-8''${filename}`,
-      // Cache só no navegador de quem tem acesso; nunca em cache compartilhado.
-      "Cache-Control": published && p.visibility === 0 ? "public, max-age=3600" : "private, max-age=3600",
+      // Post público: pode guardar por 1 hora. Restrito ou rascunho: o navegador confere o acesso
+      // a cada vez, para a foto não continuar visível depois de sair (computador compartilhado).
+      "Cache-Control": published && p.visibility === 0 ? "public, max-age=3600" : "private, no-store",
       "X-Content-Type-Options": "nosniff",
     },
   });
