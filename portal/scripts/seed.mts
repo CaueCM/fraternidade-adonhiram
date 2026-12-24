@@ -61,9 +61,9 @@ if (demo) {
       P("trabalho-de-companheiro", "Trabalho do grau de Companheiro", { category: "Trabalhos", visibility: 2, authorId: mestre.id }, 5),
       P("trabalho-de-mestre", "Trabalho do grau de Mestre", { category: "Trabalhos", visibility: 3, authorId: master.id }, 7),
       P("rascunho-em-revisao", "Trabalho aguardando revisão", { category: "Trabalhos", visibility: 1, status: "revisao", publishedAt: null, authorId: mestre.id }, 0),
-      P("campanha-do-agasalho", "Campanha do agasalho", { entity: "frafem", category: "Filantropia", authorId: fraterna.id }, 4),
+      P("campanha-do-agasalho", "Campanha do agasalho", { entity: "frafem", category: "Beneficência", authorId: fraterna.id }, 4),
       P("pauta-da-diretoria-frafem", "Pauta da Diretoria — só fraternas", { entity: "frafem", visibility: 1, authorId: fraterna.id }, 6),
-      P("natal-solidario", "Natal solidário", { entity: "damasco", category: "Filantropia", authorId: socio.id }, 8),
+      P("natal-solidario", "Natal solidário", { entity: "damasco", category: "Beneficência", authorId: socio.id }, 8),
       P("prestacao-de-contas", "Prestação de contas — só sócios", { entity: "damasco", visibility: 1, authorId: socio.id }, 9),
     ]);
     console.log("+ 9 posts de demonstração");

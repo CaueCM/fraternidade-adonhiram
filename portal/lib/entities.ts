@@ -85,7 +85,7 @@ export const CATEGORIES = [
   "Informes GOB",
   "Eventos",
   "História",
-  "Filantropia",
+  "Beneficência",
   "Notícias",
   "Atas",
 ] as const;

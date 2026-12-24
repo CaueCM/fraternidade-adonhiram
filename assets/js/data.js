@@ -49,7 +49,7 @@ window.DATA = (function () {
     master:      { label: 'Admin master', ent: 'adonhiram', nivel: 3, perfil: 'master', nome: 'Antônio Ribeiro' }
   };
 
-  const CATS = ['Trabalhos', 'Informes GOB', 'Eventos', 'História', 'Filantropia', 'Notícias', 'Atas'];
+  const CATS = ['Trabalhos', 'Informes GOB', 'Eventos', 'História', 'Beneficência', 'Notícias', 'Atas'];
 
   const BODY = [
     'Para quem chega à Loja, o silêncio é uma das primeiras lições. [Texto de exemplo — aqui entra o trabalho completo, colado pelo autor ou por um administrador.]',
@@ -69,9 +69,9 @@ window.DATA = (function () {
     { id: 'p5', ent: 'adonhiram', cat: 'Trabalhos', vis: 3, title: '[Título de trabalho do grau de Mestre]', date: '24/10/2026', author: 'Antônio Ribeiro', excerpt: 'Visível apenas para Mestres.' },
     { id: 'p6', ent: 'adonhiram', cat: 'História', vis: 0, home: true, gallery: 6, title: 'TBT: a fundação do nosso templo', date: '23/10/2026', author: 'Antônio Ribeiro', excerpt: 'Fotos antigas digitalizadas e a história de como o templo da Rua Pedro Américo foi erguido. [história real a enviar]' },
     { id: 'p7', ent: 'adonhiram', cat: 'Atas', vis: 3, title: 'Resumo da sessão de [dd/mm]', date: '18/10/2026', author: 'Marcelo Siqueira', excerpt: 'Para quem faltou. A ata oficial continua no GOB Conecta.' },
-    { id: 'p8', ent: 'frafem', cat: 'Filantropia', vis: 0, gallery: 5, title: 'Campanha do agasalho 2026', date: '05/11/2026', author: 'Helena Prado', excerpt: 'Balanço da arrecadação e entrega às entidades parceiras.' },
+    { id: 'p8', ent: 'frafem', cat: 'Beneficência', vis: 0, gallery: 5, title: 'Campanha do agasalho 2026', date: '05/11/2026', author: 'Helena Prado', excerpt: 'Balanço da arrecadação e entrega às entidades parceiras.' },
     { id: 'p9', ent: 'frafem', cat: 'Notícias', vis: 1, title: 'Reunião da Diretoria Executiva — pauta de novembro', date: '02/11/2026', author: 'Helena Prado', excerpt: 'Conteúdo exclusivo para as fraternas.' },
-    { id: 'p10', ent: 'damasco', cat: 'Filantropia', vis: 0, gallery: 7, title: 'Natal solidário: entrega de brinquedos', date: '28/10/2026', author: 'Ricardo Tavares', excerpt: 'A Associação levou brinquedos e alimentos a [nome da instituição] da Baixada Santista.' },
+    { id: 'p10', ent: 'damasco', cat: 'Beneficência', vis: 0, gallery: 7, title: 'Natal solidário: entrega de brinquedos', date: '28/10/2026', author: 'Ricardo Tavares', excerpt: 'A Associação levou brinquedos e alimentos a [nome da instituição] da Baixada Santista.' },
     { id: 'p11', ent: 'damasco', cat: 'Notícias', vis: 1, title: 'Prestação de contas do trimestre', date: '20/10/2026', author: 'Ricardo Tavares', excerpt: 'Balancete e parecer do Conselho Fiscal — somente sócios.' }
   ];
 
