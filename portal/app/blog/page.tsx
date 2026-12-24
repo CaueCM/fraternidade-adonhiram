@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { LockedNote, PostCard } from "@/components/post-bits";
 import { canWrite } from "@/lib/access";
-import { CATEGORIES, ENTITIES, ENTITY_IDS, isEntityId, type Category } from "@/lib/entities";
+import { CATEGORIES, ENTITIES, isEntityId, type Category } from "@/lib/entities";
 import { listPublished } from "@/lib/posts";
 import { getViewer } from "@/lib/session";
+import { getView } from "@/lib/view";
 
 export const metadata: Metadata = { title: "Blog" };
 
@@ -14,26 +16,27 @@ const isCategory = (c: unknown): c is Category =>
 export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
   const sp = await searchParams;
   const category = isCategory(sp.categoria) ? sp.categoria : undefined;
-  const entity = isEntityId(sp.entidade) ? sp.entidade : undefined;
+  // Links antigos com ?entidade= passam a escolher a aba do site.
+  if (isEntityId(sp.entidade)) redirect(`/ver?e=${sp.entidade}&volta=/blog`);
+  const view = await getView();
+  const ent = view ? ENTITIES[view] : null;
   const v = await getViewer();
-  const { rows, hidden } = await listPublished(v, { category, entity });
+  const { rows, hidden } = await listPublished(v, { category, entity: view ?? undefined });
 
-  const href = (c?: string, e?: string) => {
-    const q = new URLSearchParams();
-    if (c) q.set("categoria", c);
-    if (e) q.set("entidade", e);
-    const s = q.toString();
-    return s ? `/blog?${s}` : "/blog";
-  };
+  const href = (c?: string) => (c ? `/blog?categoria=${encodeURIComponent(c)}` : "/blog");
 
   return (
     <>
       <section className="page-head">
         <div className="wrap">
           <div>
-            <span className="eyebrow">Artigos e notícias</span>
+            <span className="eyebrow">{ent ? ent.name : "Artigos e notícias"}</span>
             <h1>Blog</h1>
-            <p>Trabalhos dos Irmãos, informes do GOB, eventos e a história da Loja, do mais novo para o mais antigo.</p>
+            <p>
+              {ent
+                ? `Os posts de ${ent.short}, do mais novo para o mais antigo.`
+                : "Trabalhos dos Irmãos, informes do GOB, eventos e a história da Loja e das coirmãs, do mais novo para o mais antigo."}
+            </p>
           </div>
         </div>
         <div className="checker" style={{ height: 8 }} />
@@ -41,11 +44,11 @@ export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
       <div className="wrap section">
         <div className="toolbar">
           <div className="chips" role="group" aria-label="Categorias">
-            <Link className={`chip ${!category ? "on" : ""}`} href={href(undefined, entity)}>
+            <Link className={`chip ${!category ? "on" : ""}`} href={href()}>
               Todos
             </Link>
             {CATEGORIES.map((c) => (
-              <Link key={c} className={`chip ${category === c ? "on" : ""}`} href={href(c, entity)}>
+              <Link key={c} className={`chip ${category === c ? "on" : ""}`} href={href(c)}>
                 {c}
               </Link>
             ))}
@@ -56,18 +59,6 @@ export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
             </Link>
           )}
         </div>
-        <div className="toolbar">
-          <div className="chips" role="group" aria-label="Entidade">
-            <Link className={`chip ${!entity ? "on" : ""}`} href={href(category)}>
-              Todas
-            </Link>
-            {ENTITY_IDS.map((e) => (
-              <Link key={e} className={`chip ${entity === e ? "on" : ""}`} href={href(category, e)}>
-                {ENTITIES[e].short}
-              </Link>
-            ))}
-          </div>
-        </div>
         {rows.length ? (
           <div className="grid g3">
             {rows.map((p) => (
@@ -75,7 +66,7 @@ export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
             ))}
           </div>
         ) : (
-          <p className="empty">Nenhum artigo nesta combinação de filtros.</p>
+          <p className="empty">{ent ? `Nenhum artigo de ${ent.short} nesta categoria.` : "Nenhum artigo nesta categoria."}</p>
         )}
         <div style={{ marginTop: 16 }}>
           <LockedNote count={hidden} logged={!!v} />

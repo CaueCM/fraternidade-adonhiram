@@ -4,19 +4,34 @@ import { LockedNote, PostCard } from "@/components/post-bits";
 import { ENTITIES } from "@/lib/entities";
 import { listPublished } from "@/lib/posts";
 import { getViewer } from "@/lib/session";
+import { getView } from "@/lib/view";
 
 export default async function Home() {
   const v = await getViewer();
-  const { rows, hidden } = await listPublished(v, { limit: 6 });
+  const view = await getView();
+  const ent = view ? ENTITIES[view] : null;
+  const { rows, hidden } = await listPublished(v, { limit: 6, entity: view ?? undefined });
+  const others = Object.values(ENTITIES).filter((e) => e.id !== view);
 
   return (
     <>
       <section className="page-head">
         <div className="wrap">
+          {ent?.logo && <Image src={ent.logo} alt="" width={96} height={96} />}
           <div>
-            <span className="eyebrow">Augusta e Respeitável Loja Simbólica</span>
-            <h1>A memória e a vida da nossa Loja, em um só lugar</h1>
-            <p>Trabalhos, informes, eventos e a história da Fraternidade Adonhiram e das entidades coirmãs.</p>
+            {ent ? (
+              <>
+                <span className="eyebrow">{ent.kind}</span>
+                <h1>{ent.name}</h1>
+                <p>{ent.intro}</p>
+              </>
+            ) : (
+              <>
+                <span className="eyebrow">Augusta e Respeitável Loja Simbólica</span>
+                <h1>A memória e a vida da nossa Loja, em um só lugar</h1>
+                <p>Trabalhos, informes, eventos e a história da Fraternidade Adonhiram e das entidades coirmãs.</p>
+              </>
+            )}
           </div>
         </div>
         <div className="checker" style={{ height: 8 }} />
@@ -37,7 +52,7 @@ export default async function Home() {
               ))}
             </div>
           ) : (
-            <p className="empty">Nenhum post publicado ainda.</p>
+            <p className="empty">{ent ? `Nenhum post publicado de ${ent.short} ainda.` : "Nenhum post publicado ainda."}</p>
           )}
           <div style={{ marginTop: 16 }}>
             <LockedNote count={hidden} logged={!!v} />
@@ -48,11 +63,12 @@ export default async function Home() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="section-head">
-            <h2>A Loja e as coirmãs</h2>
+            <h2>{ent ? "Conheça também" : "A Loja e as coirmãs"}</h2>
           </div>
           <div className="grid g3">
-            {Object.values(ENTITIES).map((e) => (
-              <Link key={e.id} className="card ent-card" href={`/blog?entidade=${e.id}`}>
+            {others.map((e) => (
+              // Trocar de entidade muda a aba do site inteiro.
+              <a key={e.id} className="card ent-card" data-ent={e.id} href={`/ver?e=${e.id}&volta=/`}>
                 {e.logo ? (
                   <Image src={e.logo} alt="" width={72} height={72} />
                 ) : (
@@ -62,11 +78,9 @@ export default async function Home() {
                 )}
                 <span style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                   <span className="eyebrow">{e.kind}</span>
-                  <strong className="serif" style={{ fontSize: 17, color: "var(--primary-dark)" }}>
-                    {e.name}
-                  </strong>
+                  <strong className="serif">{e.name}</strong>
                 </span>
-              </Link>
+              </a>
             ))}
           </div>
         </div>

@@ -7,9 +7,13 @@
   --ok-bg:#E3F1E6; --ok:#1F6B35; --warn-bg:#F6EBCB; --off-bg:#ECEAE5; --off:#4A5163; --danger:#8A2A1E;
   --radius:12px; --serif:var(--font-cinzel), Georgia, serif; --sans:var(--font-inter), system-ui, -apple-system, sans-serif;
 }
-/* white label: cada entidade troca as cores principais */
-body[data-ent="frafem"]{ --primary:#7A2848; --primary-dark:#561A33; --chip:#F5E9EE; }
-body[data-ent="damasco"]{ --primary:#0B6FA4; --primary-dark:#0A4F78; --chip:#E3F3FB; }
+/* Cores de cada entidade, tiradas dos logos. Valem para o site todo (aba escolhida, no <body>)
+   e para elementos de uma entidade só (cartões, abas). */
+[data-ent="adonhiram"]{ --primary:#1D3B72; --primary-dark:#142A52; --accent:#D9B865; --accent-soft:#E7CF8E; --accent-ink:#7A5A12; --chip:#EEF1F7; }
+/* Frafem: verde do brasão com o rosa (magenta) da borda */
+[data-ent="frafem"]{ --primary:#13773F; --primary-dark:#0B4F29; --accent:#E5127D; --accent-soft:#F7B3D5; --accent-ink:#A30E59; --chip:#E5F3EA; --line-2:#CFDCD2; }
+/* Estrada de Damasco: azul-céu do brasão com o amarelo das estrelas */
+[data-ent="damasco"]{ --primary:#0B78B4; --primary-dark:#07507C; --accent:#F2C230; --accent-soft:#FFE08A; --accent-ink:#7A5A12; --chip:#E2F2FB; --line-2:#C9DDE8; }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -95,6 +99,7 @@ a.card:hover{box-shadow:0 10px 28px rgba(20,42,82,.12);transform:translateY(-2px
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
 .btn.pri{background:var(--primary);color:#fff}.btn.pri:hover{background:var(--primary-dark);color:#fff}
 .btn.gold{background:var(--accent);color:var(--primary-dark)}
+[data-ent="frafem"] .btn.gold{color:#fff}
 .btn.sec{background:#fff;border-color:#C9C3B5;color:var(--primary-dark)}
 .btn.ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
 .btn.sm{min-height:40px;padding:0 14px;font-size:14px}
@@ -254,9 +259,7 @@ footer.site .legal{border-top:1px solid rgba(255,255,255,.12);font-size:13px;pad
 
 
 /* ---------- cards de post ---------- */
-.post-card{--ent:#1D3B72}
-.post-card[data-ent="frafem"]{--ent:#A3245A}
-.post-card[data-ent="damasco"]{--ent:#0B6FA4}
+.post-card{--ent:var(--primary)}
 .post-card .excerpt{font-size:14px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .post-card .body>.meta:last-child{padding-top:6px}
 .text-only{border-top:0}
@@ -373,4 +376,26 @@ nav.mobile form button{min-height:48px;width:100%;text-align:left;padding:0 12px
 @media (max-width:420px){
   .family-row{grid-template-columns:1fr}
   .brand .t2{letter-spacing:.08em}
+}
+
+/* ---------- abas de entidade (filtram o site inteiro) ---------- */
+.ent-tabs{background:var(--primary-dark);position:relative;z-index:21}
+.ent-tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
+.ent-tabs .wrap::-webkit-scrollbar{display:none}
+.ent-tabs a{flex:none;display:flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:12px 12px 0 0;border-top:3px solid transparent;color:rgba(255,255,255,.74);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:background .15s,color .15s}
+.ent-tabs a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.ent-tabs a[aria-current="page"]{background:var(--primary);color:#fff;border-top-color:var(--accent)}
+.ent-tabs a:focus-visible{outline-offset:-3px}
+.ent-tabs img,.ent-tabs .mono{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+/* cada aba não escolhida mostra a cor da sua entidade numa linha embaixo */
+.ent-tabs a[data-ent]:not([aria-current]){box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--primary) 85%,#fff)}
+.ent-card strong{font-size:17px;color:var(--primary-dark)}
+.ent-card{border-top:4px solid var(--primary)}
+.ent-tabs .l-short{display:none}
+@media (max-width:760px){
+  .ent-tabs .wrap{padding:6px 12px 0;gap:2px}
+  .ent-tabs a{padding:0 10px;font-size:14px;gap:6px;min-height:44px}
+  .ent-tabs a:not([aria-current]) img,.ent-tabs a:not([aria-current]) .mono{display:none}
+  .ent-tabs .l-full{display:none} .ent-tabs .l-short{display:inline}
+  .ent-tabs img,.ent-tabs .mono{width:22px;height:22px}
 }

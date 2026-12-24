@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cinzel, Inter } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { ENTITIES } from "@/lib/entities";
+import { getView } from "@/lib/view";
 import "./globals.css";
 
 const cinzel = Cinzel({ variable: "--font-cinzel", subsets: ["latin"], weight: ["500", "600", "700"] });
@@ -13,10 +14,11 @@ export const metadata: Metadata = {
   icons: { icon: "/img/aguia.jpg" },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const view = await getView();
   return (
     <html lang="pt-BR" className={`${cinzel.variable} ${inter.variable}`}>
-      <body>
+      <body data-ent={view ?? undefined}>
         <a className="skip" href="#conteudo">
           Pular para o conteúdo
         </a>
@@ -41,9 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div>
               <h2>Entidades</h2>
               {Object.values(ENTITIES).map((e) => (
-                <span key={e.id} style={{ display: "block", padding: "4px 0" }}>
+                <a key={e.id} href={`/ver?e=${e.id}&volta=/`} style={{ display: "block", padding: "4px 0" }}>
                   {e.name}
-                </span>
+                </a>
               ))}
             </div>
             <div>
