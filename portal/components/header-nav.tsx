@@ -60,7 +60,6 @@ export function HeaderNav({
         ))}
         {mobileExtra}
       </nav>
-      <div className="checker" style={{ height: 8 }} />
     </header>
   );
 }
